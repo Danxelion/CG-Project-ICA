@@ -1968,8 +1968,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a3eeec6ddaa64f4b970e09907fba856, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentMode: 0
-  warmUpDuration: 60
+  currentMode: 1
+  warmUpDuration: 5
 --- !u!4 &1259513458
 Transform:
   m_ObjectHideFlags: 0
@@ -2003,8 +2003,8 @@ MonoBehaviour:
   spawnRadius: 12
   arenaHalfExtent: 31
   maxActiveEnemies: 10
-  initialSpawnInterval: 1.5
-  minSpawnInterval: 0.35
+  initialSpawnInterval: 5
+  minSpawnInterval: 5
   difficultyRampRate: 0.02
 --- !u!4 &1269810903 stripped
 Transform:
@@ -2023,7 +2023,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab0c03fcb18ecd2488f6897c22ef2edd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attackRange: 3.5
+  attackRange: 4
   attackAngleTotal: 117
   attackDamage: 35
   attackCooldown: 0.3
