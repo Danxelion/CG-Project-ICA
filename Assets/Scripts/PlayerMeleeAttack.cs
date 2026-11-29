@@ -17,6 +17,7 @@ public class PlayerMeleeAttack : MonoBehaviour
     private float attackEndTime = 0f;
     private float nextAttackTime = 0f;
     private Animator animator;
+    private GameManager gameManager;
     // Decoupled event hooks for visual effects / audio / UI
     public event Action OnAttackFired;
     public event Action<Vector3> OnTargetHit;
@@ -27,10 +28,14 @@ public class PlayerMeleeAttack : MonoBehaviour
     void Start()
     {
         animator = GetComponent<Animator>();
+        gameManager = FindFirstObjectByType<GameManager>();
     }
 
     void Update()
     {
+        // Ignore mouse clicks when in StartMenu, Victory, or Defeat
+        if (gameManager != null && gameManager.CurrentState != GameManager.GameState.Playing) return;
+        
         if (Input.GetMouseButtonDown(0) && Time.time >= nextAttackTime)
         {
             ExecuteMeleeAttack();

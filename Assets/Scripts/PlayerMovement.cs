@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerController : MonoBehaviour
+public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement Settings")]
     public float maxSpeed = 8f;
@@ -20,18 +20,31 @@ public class PlayerController : MonoBehaviour
     private PlayerMeleeAttack meleeAttack;
 
     private Vector3 currentVelocity = Vector3.zero;
+    private Vector3 initialSpawnPosition;
     private CharacterController controller;
     private Animator animator;
+    private GameManager gameManager;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
         animator = GetComponentInChildren<Animator>();
         meleeAttack = GetComponentInChildren<PlayerMeleeAttack>();
+        gameManager = FindFirstObjectByType<GameManager>();
+        initialSpawnPosition = transform.position;
     }
 
     void Update()
     {
+        // Freeze movement when in StartMenu, Victory, or Defeat
+        if (gameManager != null && gameManager.CurrentState != GameManager.GameState.Playing)
+        {
+            currentVelocity = Vector3.zero;
+            isDashing = false;
+            if (animator != null) animator.SetBool("isMoving", false);
+            return;
+        }
+
         float inputX = Input.GetAxisRaw("Horizontal");
         float inputZ = Input.GetAxisRaw("Vertical");
         Vector3 inputDir = new Vector3(inputX, 0f, inputZ).normalized;
@@ -97,5 +110,17 @@ public class PlayerController : MonoBehaviour
 
         // Unity handles wall collision and smooth surface sliding automatically
         controller.Move(currentVelocity * dt);
+    }
+
+    public void ResetPlayer()
+    {
+        currentVelocity = Vector3.zero;
+        isDashing = false;
+        if (controller != null)
+        {
+            controller.enabled = false;
+            transform.position = initialSpawnPosition;
+            controller.enabled = true;
+        }
     }
 }

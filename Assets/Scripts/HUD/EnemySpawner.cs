@@ -15,11 +15,11 @@ public class EnemySpawner : MonoBehaviour
 
     [Header("Wave Pacing")]
     public float initialSpawnInterval = 1.5f;
-    public float minSpawnInterval = 0.35f;   // Fastest spawn rate in Survival
+    public float minSpawnInterval = 0.35f;   // Fastest spawn rate in Endless
     public float difficultyRampRate = 0.02f; // Seconds shaved off interval per second survived
 
     private float spawnTimer;
-    private float elapsedSurvivalTime;
+    private float elapsedModeTime;
     private readonly List<GameObject> activeEnemies = new List<GameObject>();
 
     void Start()
@@ -33,11 +33,11 @@ public class EnemySpawner : MonoBehaviour
 
     private void HandleGameStateChanged(GameManager.GameState state)
     {
-        if (state == GameManager.GameState.Playing)
+        if (state == GameManager.GameState.Playing || state == GameManager.GameState.StartMenu)
         {
             ClearAllEnemies();
             spawnTimer = 0.5f; // First enemy spawns quickly
-            elapsedSurvivalTime = 0f;
+            elapsedModeTime = 0f;
         }
     }
 
@@ -49,17 +49,17 @@ public class EnemySpawner : MonoBehaviour
         // Clean out destroyed enemy references
         activeEnemies.RemoveAll(enemy => enemy == null);
 
-        elapsedSurvivalTime += Time.deltaTime;
+        elapsedModeTime += Time.deltaTime;
         spawnTimer -= Time.deltaTime;
 
         if (spawnTimer <= 0f && activeEnemies.Count < maxActiveEnemies)
         {
             SpawnEnemyAroundPlayer();
 
-            // Warm-Up keeps a steady pace; Survival escalates 
-            float currentInterval = (gameManager.currentMode == GameManager.GameMode.WarmUp)
+            // Survival keeps a steady pace; Endless escalates 
+            float currentInterval = (gameManager.currentMode == GameManager.GameMode.Survival)
                 ? initialSpawnInterval
-                : Mathf.Max(minSpawnInterval, initialSpawnInterval - elapsedSurvivalTime * difficultyRampRate);
+                : Mathf.Max(minSpawnInterval, initialSpawnInterval - elapsedModeTime * difficultyRampRate);
 
             spawnTimer = currentInterval;
         }

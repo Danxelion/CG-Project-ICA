@@ -1,9 +1,19 @@
 using UnityEngine;
 
-public class PlayerAimMath : MonoBehaviour
+public class PlayerAim : MonoBehaviour
 {
+    private GameManager gameManager;
+
+    void Start()
+    {
+        gameManager = FindFirstObjectByType<GameManager>();
+    }
+
     void Update()
     {
+        // Lock character rotation when in StartMenu, Victory, or Defeat
+        if (gameManager != null && gameManager.CurrentState != GameManager.GameState.Playing) return;
+        
         // Define the Ray (p and t) from the screen cursor
         Ray mouseRay = Camera.main.ScreenPointToRay(Input.mousePosition);
         Vector3 p = mouseRay.origin;           

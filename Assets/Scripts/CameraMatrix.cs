@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Camera))]
-public class CustomCameraMatrix : MonoBehaviour
+public class CameraMatrix : MonoBehaviour
 {
     public bool useBuiltInCamera = true;
     [Header("Camera Settings")]
