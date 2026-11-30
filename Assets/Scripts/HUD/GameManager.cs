@@ -59,6 +59,12 @@ public class GameManager : MonoBehaviour
         StartMode(currentMode);
     }
 
+    public void SwitchMode()
+    {
+        GameMode nextMode = (currentMode == GameMode.Survival) ? GameMode.Endless : GameMode.Survival;
+        StartMode(nextMode);
+    }
+
     public void QuitGame()
     {
 #if UNITY_EDITOR

@@ -19,6 +19,8 @@ public class MatchHUD : MonoBehaviour
     [Header("End Screen Labels")]
     public TMP_Text defeatStatsText;
     public TMP_Text victoryStatsText;
+    public TMP_Text defeatSwitchButtonText;
+    public TMP_Text victorySwitchButtonText;
 
     void Start()
     {
@@ -66,15 +68,30 @@ public class MatchHUD : MonoBehaviour
         if (defeatPanel != null) defeatPanel.SetActive(state == GameManager.GameState.Defeat);
         if (victoryPanel != null) victoryPanel.SetActive(state == GameManager.GameState.Victory);
 
-        if (state == GameManager.GameState.Defeat && defeatStatsText != null)
-        {
-            int minutes = Mathf.FloorToInt(gameManager.CurrentTimer / 60f);
-            int seconds = Mathf.FloorToInt(gameManager.CurrentTimer % 60f);
-            defeatStatsText.text = $"Mode: {gameManager.currentMode}  |  Time: {minutes:00}:{seconds:00}  |  Kills: {gameManager.KillCount}";
+        string otherModeLabel = (gameManager.currentMode == GameManager.GameMode.Survival) ? "ENDLESS MODE" : "SURVIVAL MODE";
+        if (state == GameManager.GameState.Defeat)
+        {  
+            if (defeatStatsText != null)
+            {
+                int minutes = Mathf.FloorToInt(gameManager.CurrentTimer / 60f);
+                int seconds = Mathf.FloorToInt(gameManager.CurrentTimer % 60f);
+                defeatStatsText.text = $"Mode: {gameManager.currentMode}  |  Time: {minutes:00}:{seconds:00}  |  Kills: {gameManager.KillCount}";
+            }
+            if (defeatSwitchButtonText != null)
+            {
+                defeatSwitchButtonText.text = otherModeLabel;
+            }
         }
-        else if (state == GameManager.GameState.Victory && victoryStatsText != null)
+        else if (state == GameManager.GameState.Victory)
         {
-            victoryStatsText.text = $"Survival Complete!  |  Kills: {gameManager.KillCount}";
+            if (victoryStatsText != null)
+            {
+                victoryStatsText.text = $"Survival Complete!  |  Kills: {gameManager.KillCount}";
+            }
+            if (victorySwitchButtonText != null)
+            {
+                victorySwitchButtonText.text = otherModeLabel;
+            }
         }
     }
 
@@ -102,6 +119,11 @@ public class MatchHUD : MonoBehaviour
     public void OnQuitGame()
     {
         if (gameManager != null) gameManager.QuitGame();
+    }
+
+    public void OnSwitchMode()
+    {
+        if (gameManager != null) gameManager.SwitchMode();
     }
     
     void OnDestroy()
