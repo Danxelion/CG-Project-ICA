@@ -13,6 +13,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     public event Action<float> OnHealthChanged;
     public event Action<float> OnDamaged;
     public event Action OnDeath;
+    public static event Action OnAnyEnemyDamaged; // Fires the exact frame any enemy loses HP
 
     void Awake()
     {
@@ -25,6 +26,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
         currentHealth = Mathf.Max(0f, currentHealth - amount);
         OnHealthChanged?.Invoke(currentHealth);
+        OnAnyEnemyDamaged?.Invoke(); // Trigger hit SFX immediately upon HP reduction
 
         if (currentHealth <= 0f)
         {

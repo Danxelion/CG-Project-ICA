@@ -14,6 +14,7 @@ public class PlayerMovement : MonoBehaviour
     public float dashDuration = 0.2f;
     private float dashTimer = 0f;
     private bool isDashing = false;
+    public bool IsDashing => isDashing;
 
     [Header("Attack Movement Settings")]
     [SerializeField, Range(0.1f, 1f)] public float attackSpeedMultiplier = 0.4f; 

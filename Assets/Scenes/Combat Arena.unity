@@ -3406,6 +3406,7 @@ GameObject:
   - component: {fileID: 1259513458}
   - component: {fileID: 1259513457}
   - component: {fileID: 1259513459}
+  - component: {fileID: 1259513460}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -3465,6 +3466,28 @@ MonoBehaviour:
   initialSpawnInterval: 5
   minSpawnInterval: 5
   difficultyRampRate: 0.02
+--- !u!114 &1259513460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1259513456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e52325da5e42d845884b8795d01b990, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gameManager: {fileID: 1259513457}
+  playerAttack: {fileID: 1269810905}
+  bgmClip: {fileID: 8300000, guid: 431af64fec285e743b5ec21f1f1db63c, type: 3}
+  victoryClip: {fileID: 8300000, guid: 11948e4867b5f9b4db743b119098062a, type: 3}
+  defeatClip: {fileID: 8300000, guid: 0e5b1be87221fab4098561474c5fe234, type: 3}
+  attackSwingClip: {fileID: 8300000, guid: 1881f068518e99447b62d76a23fa2317, type: 3}
+  enemyHitClip: {fileID: 8300000, guid: 09140038273b52b42b28a50c0c99dc06, type: 3}
+  musicVolume: 0.5
+  sfxVolume: 0.85
+  loopEndScreenMusic: 1
 --- !u!4 &1269810903 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5728447701691045846, guid: 2708955a94fd0834a855339834532648, type: 3}
