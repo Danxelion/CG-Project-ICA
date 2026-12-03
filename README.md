@@ -11,6 +11,7 @@
 2. Click **Add** and select the root project folder (`CG-Project-ICA`).
 3. Wait for Unity to import assets and compile shaders (the `Library/` folder will regenerate automatically).
 4. In the **Project** window, open `Assets/Scenes/` and double-click the main arena scene.
+> **Editor Console Note:** When opening or playing the scene inside the Unity Editor, the Console may log an `Incompatible keyword states` assertion on third-party materials reassigned from `Universal Render Pipeline/Lit` to `CelShader` (which inherits shadow keywords via `UsePass`). This is an Editor-only `SceneView` repaint warning—it does not affect gameplay, custom shader rendering, or the standalone Windows `.exe` build.
 
 ---
 ## 2. How to Run
