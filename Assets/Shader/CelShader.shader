@@ -29,6 +29,7 @@ Shader "CelShader"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS
             
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
@@ -113,6 +114,32 @@ Shader "CelShader"
                     // Uses max(0, NdotL) to create a smooth gradient that never goes negative
                     float smoothLight = max(0, NdotL);
                     finalColor = surfaceColor * (smoothLight * mainLight.color + 0.25); // Added 0.25 fake ambient
+                }
+
+                // Additional Lights Loop
+                uint extraLightCount = GetAdditionalLightsCount();
+                for (uint j = 0u; j < extraLightCount; j++)
+                {
+                    Light extraLight = GetAdditionalLight(j, i.positionWS);
+                    float3 extraDir = normalize(extraLight.direction);
+
+                    // Dot product (n . l) for the additional light
+                    float extraNdotL = (normal.x * extraDir.x) + (normal.y * extraDir.y) + (normal.z * extraDir.z);
+
+                    if (_EnableCelShading > 0.5)
+                    {
+                        // Hard celshaded band scaled by distanceAttenuation so the light fades with range
+                        if (extraNdotL > _Threshold)
+                        {
+                            finalColor += surfaceColor * extraLight.color * extraLight.distanceAttenuation;
+                        }
+                    }
+                    else
+                    {
+                        // Smooth diffuse fallback when Cel Shading is toggled off
+                        float extraSmooth = max(0.0, extraNdotL);
+                        finalColor += surfaceColor * extraLight.color * (extraSmooth * extraLight.distanceAttenuation);
+                    }
                 }
 
                 // Toggle Rim Lighting

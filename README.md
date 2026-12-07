@@ -1,4 +1,5 @@
 # Computer Graphics Project - Isometric Combat Arena
+*Finalized project title for registered proposal: **Isometric Combat Sandbox (ICS)***
 > **Large File Archive:** https://drive.google.com/drive/folders/1Cdz9r4AowZ89EZsu6Nkj7ocKK2kSaCMi?usp=sharing
 
 ---
