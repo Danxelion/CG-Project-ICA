@@ -26,6 +26,7 @@ public class MeleeEnemyKinematics : MonoBehaviour
     
     private CharacterController controller;
     private EnemyHealth health;
+    private GameManager gameManager;
     private EnemyState currentState = EnemyState.Spawning;
 
     // Events for the Child Animator Bridge (View)
@@ -52,6 +53,7 @@ public class MeleeEnemyKinematics : MonoBehaviour
 
     void Start()
     {
+        gameManager = FindFirstObjectByType<GameManager>();
         currentState = EnemyState.Spawning;
         // Enemy waits for spawnDuration before chasing
         stateTimer = spawnDuration;
@@ -69,6 +71,13 @@ public class MeleeEnemyKinematics : MonoBehaviour
     void Update()
     {
         if (currentState == EnemyState.Dead) return;
+
+        // Stop chasing, attacking, and walk animations on StartMenu, Victory, or Defeat
+        if (gameManager != null && gameManager.CurrentState != GameManager.GameState.Playing)
+        {
+            SetMoving(false);
+            return;
+        }
 
         // Spawning State
         if (currentState == EnemyState.Spawning)
@@ -152,6 +161,7 @@ public class MeleeEnemyKinematics : MonoBehaviour
     public void ExecuteAttackHit()
     {
         if (currentState == EnemyState.Dead || playerTarget == null) return;
+        if (gameManager != null && gameManager.CurrentState != GameManager.GameState.Playing) return;
 
         float dx = playerTarget.position.x - transform.position.x;
         float dz = playerTarget.position.z - transform.position.z;

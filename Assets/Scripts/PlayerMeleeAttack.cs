@@ -113,8 +113,9 @@ public class PlayerMeleeAttack : MonoBehaviour
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
-        Vector3 pos = transform.position;
-        Vector3 forward = transform.forward;
+        Transform owner = transform.parent != null ? transform.parent : transform;
+        Vector3 pos = owner.position;
+        Vector3 forward = owner.forward;
         forward.y = 0f;
         forward.Normalize();
 

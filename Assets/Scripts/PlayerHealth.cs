@@ -7,6 +7,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     private float currentHealth = 100f;
 
     public event Action<float, float> OnHealthChanged; 
+    public event Action OnDamaged;
     public event Action OnDeath;
 
     void Awake()
@@ -26,6 +27,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         currentHealth = Mathf.Max(0f, currentHealth - amount);
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        OnDamaged?.Invoke();
 
         if (currentHealth <= 0f)
         {

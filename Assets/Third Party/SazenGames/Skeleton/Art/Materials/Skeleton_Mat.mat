@@ -28,6 +28,7 @@ Material:
   m_InvalidKeywords:
   - _EMISSION
   - _ENABLECELSHADING_ON
+  - _ENABLERIMLIGHT_ON
   m_LightmapFlags: 2
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -112,7 +113,7 @@ Material:
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _EnableCelShading: 1
-    - _EnableRimLight: 0
+    - _EnableRimLight: 1
     - _EnvironmentReflections: 1
     - _GlossMapScale: 0
     - _Glossiness: 0

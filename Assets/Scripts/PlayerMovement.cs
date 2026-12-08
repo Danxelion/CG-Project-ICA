@@ -13,8 +13,14 @@ public class PlayerMovement : MonoBehaviour
     public float dashSpeed = 20f;
     public float dashDuration = 0.2f;
     private float dashTimer = 0f;
+    public float dashCooldown = 1.2f;
+    private float nextDashTime = 0f;
     private bool isDashing = false;
     public bool IsDashing => isDashing;
+    // Returns 0.0 right when dash triggers, filling smoothly to 1.0 when ready
+    public float DashCooldownProgress => (dashCooldown <= 0f)
+        ? 1f
+        : Mathf.Clamp01(1f - ((nextDashTime - Time.time) / dashCooldown));
 
     [Header("Attack Movement Settings")]
     [SerializeField, Range(0.1f, 1f)] public float attackSpeedMultiplier = 0.4f; 
@@ -57,10 +63,11 @@ public class PlayerMovement : MonoBehaviour
             inputDir = Quaternion.Euler(0f, 45f, 0f) * inputDir;
         }
 
-        if (Input.GetKeyDown(KeyCode.Space) && !isDashing)
+        if (Input.GetKeyDown(KeyCode.Space) && !isDashing && Time.time >= nextDashTime)
         {
             isDashing = true;
             dashTimer = dashDuration;
+            nextDashTime = Time.time + dashCooldown;
 
             if (meleeAttack != null) meleeAttack.CancelAttack();
             
@@ -117,6 +124,7 @@ public class PlayerMovement : MonoBehaviour
     {
         currentVelocity = Vector3.zero;
         isDashing = false;
+        nextDashTime = 0f;
         if (controller != null)
         {
             controller.enabled = false;

@@ -5,6 +5,7 @@ public class SoundManager : MonoBehaviour
     [Header("References (Auto-found if empty)")]
     public GameManager gameManager;
     public PlayerMeleeAttack playerAttack;
+    public PlayerHealth playerHealth;
 
     [Header("Music Clips")]
     public AudioClip bgmClip;          // Plays during StartMenu and Playing
@@ -14,6 +15,7 @@ public class SoundManager : MonoBehaviour
     [Header("Sound Effect Clips")]
     public AudioClip attackSwingClip;  // Plays when player swings
     public AudioClip enemyHitClip;     // Plays when swing connects with enemy
+    public AudioClip playerHurtClip;   // Plays when player takes damag
 
     [Header("Volume Settings")]
     [Range(0f, 1f)] public float musicVolume = 0.5f;
@@ -40,6 +42,7 @@ public class SoundManager : MonoBehaviour
     {
         if (gameManager == null) gameManager = FindFirstObjectByType<GameManager>();
         if (playerAttack == null) playerAttack = FindFirstObjectByType<PlayerMeleeAttack>();
+        if (playerHealth == null) playerHealth = FindFirstObjectByType<PlayerHealth>();
 
         if (gameManager != null)
         {
@@ -53,6 +56,11 @@ public class SoundManager : MonoBehaviour
             playerAttack.OnAttackFired += PlayAttackSwing;
         }
         EnemyHealth.OnAnyEnemyDamaged += PlayEnemyHit;
+
+        if (playerHealth != null)
+        {
+            playerHealth.OnDamaged += PlayPlayerHurt;
+        }
     }
 
     private void HandleGameStateChanged(GameManager.GameState state)
@@ -106,6 +114,14 @@ public class SoundManager : MonoBehaviour
         }
     }
 
+    private void PlayPlayerHurt()
+    {
+        if (playerHurtClip != null)
+        {
+            sfxSource.PlayOneShot(playerHurtClip, sfxVolume);
+        }
+    }
+
     void OnDestroy()
     {
         if (gameManager != null)
@@ -118,5 +134,10 @@ public class SoundManager : MonoBehaviour
             playerAttack.OnAttackFired -= PlayAttackSwing;
         }
         EnemyHealth.OnAnyEnemyDamaged -= PlayEnemyHit;
+
+        if (playerHealth != null)
+        {
+            playerHealth.OnDamaged -= PlayPlayerHurt;
+        }
     }
 }

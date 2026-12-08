@@ -20,7 +20,7 @@ public class PlayerAim : MonoBehaviour
         Vector3 t = mouseRay.direction.normalized; 
 
         // Define the Plane (y = 0)
-        Vector3 planePoint = Vector3.zero;  // A point sitting exactly on the floor
+        Vector3 planePoint = new Vector3(0f, transform.position.y, 0f);  // A point at the player's exact Y height
         Vector3 n = Vector3.up; // Surface Normal of the floor                
 
         // Calculate 'pr' (Vector from ray origin to the plane point)

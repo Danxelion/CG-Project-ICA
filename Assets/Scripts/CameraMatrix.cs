@@ -3,7 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(Camera))]
 public class CameraMatrix : MonoBehaviour
 {
-    public bool useBuiltInCamera = true;
+    public bool useBuiltInCamera = false;
     [Header("Camera Settings")]
     public Transform target;
     public float distance = 15f;
@@ -25,6 +25,8 @@ public class CameraMatrix : MonoBehaviour
             // Use Unity's default rendering
             cam.ResetWorldToCameraMatrix();
             cam.ResetProjectionMatrix();
+            cam.orthographic = true; 
+            cam.orthographicSize = orthoSize;
             
             // Standard Unity tracking
             transform.rotation = Quaternion.Euler(30f, 45f, 0f);
@@ -60,6 +62,7 @@ public class CameraMatrix : MonoBehaviour
         // Push the camera backward 
         Vector3 P = target.position - (F * distance);
         transform.position = P; 
+        transform.rotation = Quaternion.LookRotation(F, U);
 
         // This matrix translates and rotates the entire world 
         Matrix4x4 viewMatrix = new Matrix4x4();
