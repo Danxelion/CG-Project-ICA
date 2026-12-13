@@ -21,6 +21,8 @@
 3. On the **Start Menu**, select either **Survival Mode** (survive for 60 seconds - can custom) or **Endless Mode** (survive as long as possible against escalating enemy waves).
 4. Use **Replay**, **Switch Mode**, or **Quit** on the Victory/Defeat screens to restart or exit.
 
+---
+
 ## 3. Controls & Demo Toggles
 ### Gameplay Controls
 | Input | Action |
@@ -30,6 +32,15 @@
 | **Left Mouse Button (`LMB`)** | Perform melee attack |
 | **`Space`** | Dash in movement direction (or facing direction if stationary; cancels active swing) |
 
+### Inspector Demo Toggles 
+* **Custom View & Projection Matrices:** Select `Main Camera` in the Hierarchy and toggle **`Use Built In Camera`** on `CameraMatrix.cs` to switch between Unity's default orthographic camera and the custom camera.
+* **Custom Cel-Shading & Rim Lighting:** Select any material using `CelShader` and toggle **`Enable Cel Shading`** and **`Enable Rim Lighting`** in the Material Inspector:
+  * `Assets/Third Party/RoninAndWeapons/Material/Weapons.mat` — Player character and weapon material
+  * `Assets/Third Party/SazenGames/Skeleton/Art/Materials/Skeleton_Mat.mat` & `Falchion_Mat.mat` — Enemy and weapon materials
+  * `Assets/Third Party/PolyOne/Rocks Stylized/Materials/Rocks Stylized_M.mat` — Outer boundary rocks material
+  * `Assets/Third Party/JTS_StoneLanterns/Materials/mat_lantern_stone_B1.mat` — Arena lanterns material
+  * `Assets/Material/Materials/Mat_StoneDark.mat` — Inner arena pebbles material
+
 ---
 
 ## 4. Code Inventory
@@ -38,7 +49,7 @@ All C# scripts and HLSL shaders written for this project are listed below with t
 | File Path | Lines | Technique / Role |
 | :--- | :---: | :--- |
 | `Assets/Scripts/CameraMatrix.cs` | 92 | Custom $4 \times 4$ View Matrix ($30^\circ$ pitch, $45^\circ$ yaw) & Orthographic Projection Matrix |
-| `Assets/Shader/CelShader.shader` | 145 | Custom URP HLSL shader with cel-shading and Fresnel rim light |
+| `Assets/Shader/CelShader.shader` | 172 | Custom URP HLSL shader with cel-shading and Fresnel rim light |
 | `Assets/Scripts/PlayerAim.cs` | 52 | Parametric ray-plane ($y = 0$) intersection for cursor aiming |
 | `Assets/Scripts/PlayerMovement.cs` | 127 | Custom delta-time velocity integration, input rotation, and dash kinematics |
 | `Assets/Scripts/PlayerMeleeAttack.cs` | 132 | Radial distance and dot-product cone hit detection |
@@ -53,6 +64,8 @@ All C# scripts and HLSL shaders written for this project are listed below with t
 | `Assets/Scripts/PlayerHealth.cs` | 38 | Player HP management |
 | `Assets/Scripts/IDamageable.cs` | 4 | Damage interface shared across combat entities |
 | `Assets/Scripts/SoundManager.cs` | 122 | Event-driven BGM and combat SFX audio manager |
+
+---
 
 ## 5. Third-Party Packages & Asset Credits
 ### Unity Packages (`Packages/manifest.json`) - Auto/Default import
